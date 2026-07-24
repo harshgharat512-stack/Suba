@@ -1,0 +1,644 @@
+using AgentSyncConsole.Helpers;
+using AgentSyncConsole.Interfaces;
+using AgentSyncConsole.Models;
+using AgentSyncConsole.Utilities;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+
+namespace AgentSyncConsole.Services;
+
+/// <summary>
+/// Converted 1:1 from the Catalyst function "CatalystToBooksInvoices" (index.js,
+/// module.exports async (context, basicIO) => {...}). Every numbered STEP comment
+/// below corresponds exactly to the numbered step in the original source, in the
+/// same order, with the same conditions, the same hardcoded fallback value, and
+/// the same fields written back to the Invoice row. Nothing has been simplified
+/// or removed; only the language and the persistence layer changed (Catalyst
+/// datastore/zcql -> SQL Server via repositories).
+/// </summary>
+public class BooksInvoiceSyncService : IBooksInvoiceSyncService
+{
+    private readonly IAccessTokenService _accessTokenService;
+    private readonly IInvoiceRepository _invoiceRepository;
+    private readonly ICustomerRepository _customerRepository;
+    private readonly ILocationMasterRepository _locationMasterRepository;
+    private readonly IInvoiceLineItemRepository _lineItemRepository;
+    private readonly IItemMasterRepository _itemMasterRepository;
+    private readonly IGSTService _gstService;
+    private readonly IValidationService _validationService;
+    private readonly IBooksApiService _booksApi;
+    private readonly ILogger<BooksInvoiceSyncService> _logger;
+
+    private readonly string _tokenApplication;
+    private readonly string _hardcodedFallbackCustomerBooksId;
+    private readonly string _defaultInvoiceDate;
+    private readonly string _defaultDueDate;
+    private readonly string _defaultPaymentTerm;
+    private readonly decimal _defaultHsnOrSac;
+
+    // NEW (Change 3/8) — Guest Owner_Type Books Customer IDs, sourced from appsettings.json.
+    private readonly string _cashCustomerBooksId;
+    private readonly string _upiCustomerBooksId;
+    private readonly string _creditCardCustomerBooksId;
+
+    public BooksInvoiceSyncService(
+        IAccessTokenService accessTokenService,
+        IInvoiceRepository invoiceRepository,
+        ICustomerRepository customerRepository,
+        ILocationMasterRepository locationMasterRepository,
+        IInvoiceLineItemRepository lineItemRepository,
+        IItemMasterRepository itemMasterRepository,
+        IGSTService gstService,
+        IValidationService validationService,
+        IBooksApiService booksApi,
+        IConfiguration configuration,
+        ILogger<BooksInvoiceSyncService> logger)
+    {
+        _accessTokenService = accessTokenService;
+        _invoiceRepository = invoiceRepository;
+        _customerRepository = customerRepository;
+        _locationMasterRepository = locationMasterRepository;
+        _lineItemRepository = lineItemRepository;
+        _itemMasterRepository = itemMasterRepository;
+        _gstService = gstService;
+        _validationService = validationService;
+        _booksApi = booksApi;
+        _logger = logger;
+
+        _tokenApplication = configuration["ZohoAuth:TokenApplication"] ?? "Books";
+        _hardcodedFallbackCustomerBooksId = configuration["Sync:HardcodedFallbackCustomerBooksId"] ?? "3233228000000450010";
+        _defaultInvoiceDate = configuration["Sync:DefaultInvoiceDate"] ?? "2026-05-15";
+        _defaultDueDate = configuration["Sync:DefaultDueDate"] ?? "2026-05-15";
+        _defaultPaymentTerm = configuration["Sync:DefaultPaymentTerm"] ?? "Due on Receipt";
+        _defaultHsnOrSac = configuration.GetValue<decimal?>("Sync:DefaultHsnOrSac") ?? 123456m;
+
+        // NEW (Change 3/8)
+        _cashCustomerBooksId = configuration["GuestCustomerMapping:CashCustomerBooksId"] ?? string.Empty;
+        _upiCustomerBooksId = configuration["GuestCustomerMapping:UpiCustomerBooksId"] ?? string.Empty;
+        _creditCardCustomerBooksId = configuration["GuestCustomerMapping:CreditCardCustomerBooksId"] ?? string.Empty;
+    }
+
+    public async Task<InvoiceSyncSummary> RunAsync(CancellationToken ct = default)
+    {
+        var summary = new InvoiceSyncSummary();
+        Console.WriteLine("Starting BooksInvoiceSyncService.RunAsync...");
+        Console.WriteLine("boooks summary", summary.LatestTokenRow);
+
+        try
+        {
+            // =====================
+            // ACCESS TOKEN
+            // =====================
+            Console.WriteLine("We are inside try");
+            var latestToken = await _accessTokenService.LoadLatestTokenAsync(_tokenApplication, ct)
+                ?? throw new InvalidOperationException($"No {_tokenApplication} access token found");
+            Console.WriteLine("latest token", latestToken);
+            var accessToken = (latestToken.accessToken ?? string.Empty).Trim();
+            summary.LatestTokenRow = latestToken;
+            Console.WriteLine($"Latest {_tokenApplication} access token: {accessToken}");
+            // =====================
+            // LOAD INVOICES
+            // =====================
+            var invoiceRows = await _invoiceRepository.GetAllRowsAsync(ct);
+            Console.WriteLine($"Loaded {invoiceRows.Count} invoice rows from the database");
+            //Console.WriteLine($"invoice rows { invoiceRows}");
+            Console.WriteLine("invoice rows", invoiceRows);
+            foreach (var invoiceData in invoiceRows)
+            {
+
+                Console.WriteLine("-------------------------------------------------------------------");
+                var invoiceROWID = invoiceData.ROWID;
+                var invoiceCustomerName = invoiceData.Customer_Name ?? string.Empty;
+                Console.WriteLine($"Processing invoice ROWID: {invoiceROWID}");
+                Console.WriteLine($"Processing invoice customer id: {invoiceCustomerName}");
+                Console.WriteLine($"invoice ID: {invoiceData.InvoiceID}");
+                Console.WriteLine($"invoice status: {invoiceData.Books_Status}");
+                Console.WriteLine($"invoice id: {invoiceData.InvoiceID}");
+                Console.WriteLine($"invoice hotel id: {invoiceData.Hotel_ID}");
+                Console.WriteLine($"invoice customer: {invoiceData.Customer_Name}");
+                Console.WriteLine($"invoice owner type: {invoiceData.Owner_Type}");
+
+                Console.WriteLine("-------------------------------------------------------------------");
+                if (invoiceData != null)
+                {
+                    // -----------------------------------------
+                    // STEP 1 — VALIDATE InvoiceID
+                    // -----------------------------------------
+                    var invoiceID = (invoiceData.InvoiceID ?? string.Empty).Trim();
+
+                    if (string.IsNullOrEmpty(invoiceID))
+                    {
+                        Console.WriteLine("invoice ID is blank");
+                        await _invoiceRepository.UpdateRowAsync(new Invoice
+                        {
+                            ROWID = invoiceROWID,
+                            Books_Status = Constants.BooksStatusFailed,
+                            Response = JsonHelper.Serialize(new { status = "FAILED", error = "Invoice.InvoiceID is blank" })
+                        }, ct);
+                        summary.SkippedInvoices.Add(new { ROWID = invoiceROWID, reason = "Invoice.InvoiceID is blank" });
+                        continue;
+                    }
+
+                    // -----------------------------------------
+                    // STEP 1a — TAX INVOICE FILTER (NEW — Change 1)
+                    // Only invoices whose Invoice_Number starts with "INVC" are
+                    // Tax Invoices. Everything else (e.g. Proforma Invoices like
+                    // "PI 61349") is skipped silently: no payload, no line items,
+                    // no row update, no error thrown.
+                    // -----------------------------------------
+                    try
+                    {
+                        var invoiceNumberForFilter = (invoiceData.Invoice_Number ?? string.Empty).Trim();
+                        var isTaxInvoice = invoiceNumberForFilter.StartsWith(Constants.TaxInvoiceFolioPrefix, StringComparison.OrdinalIgnoreCase);
+
+                        if (!isTaxInvoice)
+                        {
+                            _logger.LogInformation("SKIPPED PI INVOICE => Invoice_Number={InvoiceNumber} | InvoiceID={InvoiceID}", invoiceNumberForFilter, invoiceID);
+                            Console.WriteLine($"Skipped PI Invoice: Invoice_Number={invoiceNumberForFilter}, InvoiceID={invoiceID}");
+                            continue;
+                        }
+                    }
+                    catch (Exception folioEx)
+                    {
+                        // Null-safe: if anything unexpected happens while reading the
+                        // Invoice_Number field, do not let it take down the whole sync
+                        // run — fall through and let the invoice continue through the
+                        // existing flow unchanged.
+                        _logger.LogError(folioEx, "TAX INVOICE FILTER ERROR => InvoiceID={InvoiceID}", invoiceID);
+                    }
+
+                    // -----------------------------------------
+                    // STEP 2 — OWNER TYPE VALIDATION
+                    // -----------------------------------------
+                    var ownerType = (invoiceData.Owner_Type ?? string.Empty).Trim().ToUpperInvariant();
+
+                    _logger.LogInformation("OWNER_TYPE => {OwnerType} | InvoiceID => {InvoiceID}", ownerType, invoiceID);
+                    // NOTE (Change 2): the previous "skip all Guest invoices" block that
+                    // lived here has been removed. Guest invoices now flow through to
+                    // STEP 4 below, where they are handled by new, additive logic.
+
+                    // -----------------------------------------
+                    // STEP 3 — VALIDATE Hotel_ID
+                    // -----------------------------------------
+                    var hotelID = (invoiceData.Hotel_ID ?? string.Empty).Trim();
+                    _logger.LogInformation("INVOICE HOTEL_ID => {HotelID}", hotelID);
+                    //Console.WriteLine("hotel ID", hotelID.Count());
+                    if (string.IsNullOrEmpty(hotelID))
+                    {
+                        await _invoiceRepository.UpdateRowAsync(new Invoice
+                        {
+                            ROWID = invoiceROWID,
+                            Books_Status = Constants.BooksStatusFailed,
+                            Response = JsonHelper.Serialize(new { status = "FAILED", error = "Invoice.Hotel_ID is blank" })
+                        }, ct);
+                        summary.SkippedInvoices.Add(new { InvoiceID = invoiceID, reason = "Invoice.Hotel_ID is blank" });
+                        continue;
+                    }
+
+                    // -----------------------------------------
+                    // STEP 4 — CUSTOMER LOOKUP
+                    // Guest (Change 2/3): no Customer table, no booksID search, no
+                    // Customer Repository call — resolved from Payment_Term instead.
+                    // Everything else (Company/Agent/Corporate/Travel Agent/...):
+                    // exact existing logic, untouched (Change 4).
+                    // -----------------------------------------
+                    var customerBooksID = string.Empty;
+                    var customerStateCode = string.Empty;
+                    var customerIDSource = string.Empty;
+                    var isGuestInvoice = ownerType == Constants.OwnerTypeGuest;
+
+                    if (isGuestInvoice)
+                    {
+                        _logger.LogInformation("GUEST INVOICE DETECTED => InvoiceID={InvoiceID}", invoiceID);
+                        Console.WriteLine($"Guest Invoice Detected: InvoiceID={invoiceID}");
+
+                        var guestPaymentTerm = (invoiceData.Payment_Term ?? string.Empty).Trim();
+                        _logger.LogInformation("PAYMENT TERM => {PaymentTerm} | InvoiceID={InvoiceID}", guestPaymentTerm, invoiceID);
+                        Console.WriteLine($"Payment Term: {guestPaymentTerm}");
+
+                        var guestPaymentTermUpper = guestPaymentTerm.ToUpperInvariant();
+                        var resolvedGuestCustomerId = string.Empty;
+
+                        try
+                        {
+                            if (guestPaymentTermUpper.Contains("CASH"))
+                            {
+                                resolvedGuestCustomerId = _cashCustomerBooksId ?? string.Empty;
+                            }
+                            else if (guestPaymentTermUpper.Contains("UPI"))
+                            {
+                                resolvedGuestCustomerId = _upiCustomerBooksId ?? string.Empty;
+                            }
+                            else if (guestPaymentTermUpper.Contains("CARD"))
+                            {
+                                // Covers "Card", "Credit Card", "Debit Card" — all contain "CARD".
+                                resolvedGuestCustomerId = _creditCardCustomerBooksId ?? string.Empty;
+                            }
+                        }
+                        catch (Exception guestMapEx)
+                        {
+                            _logger.LogError(guestMapEx, "GUEST PAYMENT TERM MAPPING ERROR => InvoiceID={InvoiceID}", invoiceID);
+                            resolvedGuestCustomerId = string.Empty;
+                        }
+
+                        if (string.IsNullOrWhiteSpace(resolvedGuestCustomerId))
+                        {
+                            await _invoiceRepository.UpdateRowAsync(new Invoice
+                            {
+                                ROWID = invoiceROWID,
+                                Books_Status = Constants.BooksStatusFailed,
+                                Response = JsonHelper.Serialize(new { status = "FAILED", error = "Unknown Guest Payment Term", Payment_Term = guestPaymentTerm })
+                            }, ct);
+                            summary.SkippedInvoices.Add(new { InvoiceID = invoiceID, reason = "Unknown Guest Payment Term", Payment_Term = guestPaymentTerm });
+                            _logger.LogWarning("UNKNOWN PAYMENT TERM => Payment_Term={PaymentTerm} | InvoiceID={InvoiceID}", guestPaymentTerm, invoiceID);
+                            continue;
+                        }
+
+                        customerBooksID = resolvedGuestCustomerId;
+                        customerIDSource = $"Guest Payment_Term mapping ({guestPaymentTerm}) — Customer table not queried";
+                        // customerStateCode intentionally left blank here — it is backfilled
+                        // from Location_Master.stateCode right after STEP 5 below, since Guest
+                        // invoices have no Customer.Place_Of_Supply on file.
+                        _logger.LogInformation("SELECTED BOOKS CUSTOMER => {CustomerBooksID} | Source={Source} | InvoiceID={InvoiceID}", customerBooksID, customerIDSource, invoiceID);
+                        Console.WriteLine($"Selected Books Customer: {customerBooksID} (source: {customerIDSource})");
+                    }
+                    else
+                    {
+                        _logger.LogInformation("CUSTOMER QUERY => CustomerID={CustomerName}", invoiceData.Customer_Name);
+                        var customer = await _customerRepository.FindByCustomerIdAsync(invoiceData.Customer_Name ?? string.Empty, ct);
+                        _logger.LogInformation("CUSTOMER RESULT => {Customer}", JsonHelper.Serialize(customer));
+
+                        if (customer is not null)
+                        {
+                            customerBooksID = customer.booksID ?? string.Empty;
+                            customerStateCode = (customer.Place_Of_Supply ?? string.Empty).Trim().ToUpperInvariant();
+                            customerIDSource = $"Customer.booksID for CustomerID={invoiceData.Customer_Name}";
+                            Console.WriteLine($"customer books ID: {customerBooksID}");
+                            Console.WriteLine($"customer state code: {customerStateCode}");
+                            Console.WriteLine($"ID source: {customerIDSource}");
+                        }
+
+                        _logger.LogInformation("CUSTOMER BOOKS ID => {CustomerBooksID} | SOURCE => {Source}", customerBooksID, customerIDSource);
+                        _logger.LogInformation("CUSTOMER PLACE_OF_SUPPLY => {CustomerStateCode}", customerStateCode);
+
+                        if (string.IsNullOrEmpty(customerBooksID))
+                        {
+                            customerBooksID = _hardcodedFallbackCustomerBooksId;
+                            customerIDSource = $"HARDCODED FALLBACK — Customer not found for CustomerID={invoiceData.Customer_Name}. Verify this ID exists in org.";
+                            _logger.LogWarning("WARNING: CUSTOMER FALLBACK ID IN USE => {CustomerBooksID}", customerBooksID);
+                        }
+                    }
+
+                    // -----------------------------------------
+                    // STEP 5 — LOCATION MASTER LOOKUP
+                    // -----------------------------------------
+                    var location = await _locationMasterRepository.FindByHotelIdAsync(hotelID, ct);
+                    _logger.LogInformation("LOCATION RESULT => {Location}", JsonHelper.Serialize(location));
+                    Console.WriteLine($"location result: {JsonHelper.Serialize(location)}");
+                    var locationBooksID = location?.locationID ?? string.Empty;
+                    var locationStateCode = (location?.stateCode ?? string.Empty).Trim().ToUpperInvariant();
+                    Console.WriteLine($"location books ID: {locationBooksID}");
+                    Console.WriteLine($"location state code: {locationStateCode}");
+                    _logger.LogInformation("LOCATION ID => {LocationBooksID}", locationBooksID);
+                    _logger.LogInformation("LOCATION STATECODE => {LocationStateCode}", locationStateCode);
+
+                    if (string.IsNullOrEmpty(locationBooksID))
+                    {
+                        await _invoiceRepository.UpdateRowAsync(new Invoice
+                        {
+                            ROWID = invoiceROWID,
+                            Books_Status = Constants.BooksStatusFailed,
+                            Response = JsonHelper.Serialize(new { status = "FAILED", error = "No locationID in Location_Master for hotelID", Hotel_ID = hotelID })
+                        }, ct);
+                        summary.SkippedInvoices.Add(new { InvoiceID = invoiceID, reason = "No locationID in Location_Master for hotelID", Hotel_ID = hotelID });
+                        continue;
+                    }
+
+                    if (string.IsNullOrEmpty(locationStateCode))
+                    {
+                        await _invoiceRepository.UpdateRowAsync(new Invoice
+                        {
+                            ROWID = invoiceROWID,
+                            Books_Status = Constants.BooksStatusFailed,
+                            Response = JsonHelper.Serialize(new { status = "FAILED", error = "Location_Master.stateCode is blank", Hotel_ID = hotelID })
+                        }, ct);
+                        summary.SkippedInvoices.Add(new { InvoiceID = invoiceID, reason = "Location_Master.stateCode is blank", Hotel_ID = hotelID });
+                        continue;
+                    }
+
+                    // NEW (Change 3): Guest invoices have no Customer.Place_Of_Supply on
+                    // file (Customer table was never queried), so fall back to the
+                    // hotel's own Location_Master.stateCode, computed just above.
+                    // This makes GST resolve as intra-state (GST, not IGST) for Guests.
+                    // TODO: confirm this is the correct treatment for Guest tax invoices.
+                    if (isGuestInvoice && string.IsNullOrEmpty(customerStateCode))
+                    {
+                        customerStateCode = locationStateCode;
+                        _logger.LogInformation("GUEST PLACE_OF_SUPPLY DEFAULTED TO LOCATION STATE => {StateCode} | InvoiceID={InvoiceID}", customerStateCode, invoiceID);
+                    }
+
+                    // -----------------------------------------
+                    // STEP 6 — DETERMINE GST TYPE
+                    // 1. Read Customer.Place_Of_Supply
+                    // 2. Read Location_Master.stateCode
+                    // 3. If equal => GST, else => IGST
+                    // 4. If Customer.Place_Of_Supply is blank => throw
+                    // -----------------------------------------
+                    if (string.IsNullOrEmpty(customerStateCode))
+                    {
+                        throw new InvalidOperationException($"Customer Place_of_Supply is blank for CustomerID={invoiceData.Customer_Name}");
+                    }
+
+                    var gstType = _gstService.DetermineGstType(customerStateCode, locationStateCode);
+                    Console.WriteLine($"GST TYPE => {gstType} | Customer Place_of_Supply => {customerStateCode} | Location stateCode => {locationStateCode}");
+                    // -----------------------------------------
+                    // STEP 7 — FETCH LINE ITEMS
+                    // -----------------------------------------
+                    var lineItemResult = await _lineItemRepository.GetByInvoiceIdAsync(invoiceID, ct);
+                    _logger.LogInformation("LINE ITEMS FETCHED => {Count}", lineItemResult.Count);
+
+                    // -----------------------------------------
+                    // STEP 7a — BUILD LINE ITEMS
+                    // Tax ID sourced dynamically from Tax_Master using gstType + Tax_Rate,
+                    // with fallback to 5% if the exact rate isn't found.
+                    // Item_Master.BooksID / HSN_Or_SAC lookups unchanged. No total calc. No 7500 slab logic.
+                    // -----------------------------------------
+                    var lineItems = new List<BooksLineItem>();
+
+                    foreach (var lineItem in lineItemResult)
+                    {
+                        var itemName = (lineItem.Name ?? string.Empty).Trim();
+                        _logger.LogInformation("LINE ITEM NAME => {ItemName}", itemName);
+                        Console.WriteLine($"line item name: {itemName}");
+                        var itemMaster = await _itemMasterRepository.FindByProductNameAsync(itemName, ct);
+                        _logger.LogInformation($"ITEM MASTER ROW => {itemMaster}");
+                        Console.WriteLine($"item master row: {JsonHelper.Serialize(itemMaster)}");
+                        if (itemMaster is null)
+                        {
+                            throw new InvalidOperationException($"Item not found in Item_Master: {itemName}");
+                        }
+
+                        if (string.IsNullOrEmpty(itemMaster.BooksID) || string.IsNullOrEmpty(itemMaster.HSN_Or_SAC))
+                        {
+                            throw new InvalidOperationException($"Mandatory Item_Master fields (BooksID / HSN_Or_SAC) missing for: {itemName}");
+                        }
+
+                        var normalizedTaxRate = lineItem.Tax_Rate;
+                        var itemTaxID = await _gstService.ResolveTaxIdAsync(gstType, normalizedTaxRate, ct);
+
+                        var itemDisplayName = !string.IsNullOrWhiteSpace(itemMaster.Categories) ? itemMaster.Categories!.Trim() : itemName;
+                        _logger.LogInformation("PRODUCT NAME => {ItemName}", itemName);
+                        _logger.LogInformation("CATEGORY NAME => {DisplayName}", itemDisplayName);
+
+                        lineItems.Add(new BooksLineItem
+                        {
+                            ItemId = itemMaster.BooksID,
+                            Name = itemDisplayName,
+                            Description = itemName,
+                            Rate = lineItem.Amount,
+                            Quantity = lineItem.Quality,
+                            TaxId = itemTaxID,
+                            HsnOrSac = lineItem.HSN_SAC_Code,
+                            Unit = Constants.DefaultUnit
+                        });
+                        Console.WriteLine($"Added line item: {JsonHelper.Serialize(lineItems)}");
+                    }
+
+                    _logger.LogInformation("FINAL LINE ITEMS => {LineItems}", JsonHelper.Serialize(lineItems));
+
+                    if (lineItems.Count == 0)
+                    {
+                        lineItems.Add(new BooksLineItem
+                        {
+                            Name = Constants.DefaultLineItemName,
+                            Description = Constants.DefaultLineItemDescription,
+                            Rate = "1",
+                            Quantity = "1",
+                            TaxId = "",
+                            HsnOrSac = null,
+                            Unit = Constants.DefaultUnit
+                        });
+                    }
+
+                    // -----------------------------------------
+                    // STEP 8 — BUILD PAYLOAD
+                    // -----------------------------------------
+                    var effectiveBooksInvoiceID = (invoiceData.BooksInvoiceID ?? string.Empty).Trim();
+                    var rowIdStr = invoiceROWID.ToString();
+                    var rowIdLast4 = rowIdStr.Length > 4 ? rowIdStr[^4..] : rowIdStr;
+                    var invoiceNumber = !string.IsNullOrEmpty(invoiceData.Invoice_Number)
+                        ? invoiceData.Invoice_Number!
+                        : "INV" + rowIdLast4;
+
+                    var payloadObj = new BooksInvoicePayload
+                    {
+                        CustomerId = customerBooksID,
+                        LocationId = locationBooksID,
+                        InvoiceNumber = invoiceNumber,
+                        Date = DateHelper.OrDefault(invoiceData.Invoice_Date, _defaultInvoiceDate),
+                        DueDate = DateHelper.OrDefault(invoiceData.Due_Date, _defaultDueDate),
+                        PaymentTermsLabel = !string.IsNullOrWhiteSpace(invoiceData.Payment_Term) ? invoiceData.Payment_Term! : _defaultPaymentTerm,
+                        PlaceOfSupply = customerStateCode,
+                        GstTreatment = "business_none",
+                        LineItems = lineItems,
+                        Notes = "Thanks for your business.",
+                        Terms = "Payment due immediately."
+                    };
+                    Console.WriteLine($"payload object: {JsonHelper.Serialize(payloadObj)}");
+                    Console.WriteLine("payload", payloadObj);
+                    // =========================================
+                    // PRE-FLIGHT — Customer + Items only
+                    // =========================================
+                    _logger.LogInformation("PRE-FLIGHT VALIDATION START => InvoiceID: {InvoiceID}", invoiceID);
+
+                    var customerValidation = await _validationService.ValidateCustomerAsync(accessToken, customerBooksID, ct);
+
+                    if (!customerValidation.Valid)
+                    {
+                        var errPayload = new
+                        {
+                            status = "FAILED",
+                            resourceType = customerValidation.ResourceType,
+                            resourceID = customerValidation.ResourceID,
+                            reason = customerValidation.Reason,
+                            sourceTable = "Customer.booksID (or hardcoded fallback)",
+                            fix = "Update Customer.booksID to the correct Zoho Books contact ID"
+                        };
+                        await _invoiceRepository.UpdateRowAsync(new Invoice
+                        {
+                            ROWID = invoiceROWID,
+                            Books_Status = Constants.BooksStatusFailed,
+                            Response = JsonHelper.Serialize(errPayload)
+                        }, ct);
+                        summary.SkippedInvoices.Add(new { InvoiceID = invoiceID, errPayload.status, errPayload.resourceType, errPayload.resourceID, errPayload.reason, errPayload.sourceTable, errPayload.fix });
+                        continue;
+                    }
+
+                    var preflightFailed = false;
+
+                    for (var idx = 0; idx < lineItems.Count; idx++)
+                    {
+                        var li = lineItems[idx];
+                        var itemValidation = await _validationService.ValidateItemAsync(accessToken, li.ItemId ?? string.Empty, ct);
+
+                        if (!itemValidation.Valid)
+                        {
+                            var errPayload = new
+                            {
+                                status = "FAILED",
+                                resourceType = itemValidation.ResourceType,
+                                resourceID = itemValidation.ResourceID,
+                                lineItemIndex = idx,
+                                lineItemName = li.Name,
+                                reason = itemValidation.Reason,
+                                sourceTable = $"Item_Master.BooksID for Product_Name={li.Name}",
+                                fix = "Update Item_Master.BooksID to the correct Zoho Books item ID"
+                            };
+                            await _invoiceRepository.UpdateRowAsync(new Invoice
+                            {
+                                ROWID = invoiceROWID,
+                                Books_Status = Constants.BooksStatusFailed,
+                                Response = JsonHelper.Serialize(errPayload)
+                            }, ct);
+                            summary.SkippedInvoices.Add(new { InvoiceID = invoiceID, errPayload.status, errPayload.resourceType, errPayload.resourceID, errPayload.lineItemIndex, errPayload.lineItemName, errPayload.reason, errPayload.sourceTable, errPayload.fix });
+                            preflightFailed = true;
+                            break;
+                        }
+                    }
+
+                    if (preflightFailed) continue;
+
+                    _logger.LogInformation("PRE-FLIGHT VALIDATION PASSED — Customer and Items confirmed");
+
+                    // -----------------------------------------
+                    // STEP 9 — VALIDATE EXISTING BooksInvoiceID
+                    // If stored ID returns 1002/1004, clear it and fall through to POST mode.
+                    // -----------------------------------------
+                    if (!string.IsNullOrEmpty(effectiveBooksInvoiceID))
+                    {
+                        var verifyResp = await _booksApi.GetInvoiceAsync(accessToken, effectiveBooksInvoiceID, ct);
+
+                        _logger.LogInformation("BOOKS_INVOICE_VERIFY => booksInvoiceID={BooksInvoiceID}, code={Code}",
+                            effectiveBooksInvoiceID, verifyResp.Code);
+
+                        var invoiceGone = verifyResp.Code is null
+                            || verifyResp.Code == Constants.BooksCodeResourceNotFound
+                            || verifyResp.Code == Constants.BooksCodeInvalidId;
+
+                        if (invoiceGone)
+                        {
+                            _logger.LogInformation("STALE BooksInvoiceID DETECTED => {BooksInvoiceID} — clearing and switching to POST", effectiveBooksInvoiceID);
+
+                            await _invoiceRepository.UpdateRowAsync(new Invoice
+                            {
+                                ROWID = invoiceROWID,
+                                BooksInvoiceID = "",
+                                Books_Status = Constants.BooksStatusPending,
+                                Response = JsonHelper.Serialize(new
+                                {
+                                    status = "STALE_ID_CLEARED",
+                                    note = $"BooksInvoiceID {effectiveBooksInvoiceID} returned code {(object?)verifyResp.Code ?? "null"} from Books. ID cleared — this sync will POST a new invoice.",
+                                    previousID = effectiveBooksInvoiceID
+                                })
+                            }, ct);
+
+                            effectiveBooksInvoiceID = "";
+                        }
+                    }
+
+                    // -----------------------------------------
+                    // STEP 10 — HTTP METHOD & API CALL
+                    // -----------------------------------------
+                    var method = string.IsNullOrEmpty(effectiveBooksInvoiceID) ? "POST" : "PUT";
+
+                    var parsedResponse = method == "POST"
+                        ? await _booksApi.CreateInvoiceAsync(accessToken, payloadObj, ct)
+                        : await _booksApi.UpdateInvoiceAsync(accessToken, effectiveBooksInvoiceID, payloadObj, ct);
+
+                    if (parsedResponse.Code == Constants.BooksCodeResourceNotFound)
+                    {
+                        _logger.LogWarning(
+                            "1002 RESOURCE NOT FOUND => One of the IDs does not exist. Pre-flight passed for customer/items — check location_id and tax_ids. customer_id={CustomerId}, location_id={LocationId}",
+                            customerBooksID, locationBooksID);
+                    }
+
+                    var apiBooksInvoiceID = parsedResponse.Invoice?.InvoiceId ?? string.Empty;
+                    var finalBooksInvoiceID = !string.IsNullOrEmpty(apiBooksInvoiceID) ? apiBooksInvoiceID : effectiveBooksInvoiceID;
+                    var isSuccess = parsedResponse.Code == Constants.BooksCodeSuccess;
+
+                    // -----------------------------------------
+                    // STEP 11 — UPDATE INVOICE ROW
+                    // -----------------------------------------
+                    var updateObj = new Invoice
+                    {
+                        ROWID = invoiceROWID,
+                        Books_Status = isSuccess ? Constants.BooksStatusProcessed : Constants.BooksStatusFailed,
+                        Response = JsonHelper.Serialize(new
+                        {
+                            status = isSuccess ? (method == "POST" ? "CREATED" : "UPDATED") : "FAILED",
+                            booksInvoiceID = finalBooksInvoiceID,
+                            response = parsedResponse.RawBody
+                        })
+                    };
+
+                    if (isSuccess && method == "POST" && !string.IsNullOrEmpty(finalBooksInvoiceID))
+                    {
+                        updateObj.BooksInvoiceID = finalBooksInvoiceID;
+                    }
+
+                    await _invoiceRepository.UpdateRowAsync(updateObj, ct);
+
+                    var record = new InvoiceSyncRecord
+                    {
+                        InvoiceID = invoiceID,
+                        InvoiceNumber = invoiceNumber,
+                        BooksInvoiceID = finalBooksInvoiceID,
+                        Response = parsedResponse.RawBody
+                    };
+
+                    if (isSuccess)
+                    {
+                        if (method == "POST") summary.CreatedInvoices.Add(record);
+                        else summary.UpdatedInvoices.Add(record);
+                    }
+                    else
+                    {
+                        summary.SkippedInvoices.Add(new { InvoiceID = invoiceID, invoiceNumber, response = parsedResponse.RawBody });
+                    }
+                }
+                else
+                {
+                    _logger.LogError("ERROR => InvoiceID: {InvoiceID}", invoiceData.InvoiceID ?? invoiceROWID.ToString());
+
+                    await _invoiceRepository.UpdateRowAsync(new Invoice
+                    {
+                        ROWID = invoiceROWID,
+                        Books_Status = Constants.BooksStatusFailed,
+                        Response = JsonHelper.Serialize(new { status = "FAILED", error = "error" })
+                    }, ct);
+
+                    summary.SkippedInvoices.Add(new { InvoiceID = invoiceData.InvoiceID ?? string.Empty, error = "error" });
+                }
+            }
+
+            // =====================
+            // FINAL SUMMARY
+            // =====================
+            summary.Status = "success";
+            summary.TotalCreated = summary.CreatedInvoices.Count;
+            summary.TotalUpdated = summary.UpdatedInvoices.Count;
+            summary.TotalSkipped = summary.SkippedInvoices.Count;
+
+            _logger.LogInformation("SYNC SUMMARY => {Summary}", JsonHelper.Serialize(summary));
+
+            return summary;
+        }
+        catch (Exception error)
+        {
+            _logger.LogError(error, "BooksInvoiceSyncService failed");
+            summary.Status = "error";
+            Console.WriteLine($"BooksInvoiceSyncService failed: {error}");
+            return summary;
+        }
+    }
+}

@@ -1,0 +1,188 @@
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\appsettings.json
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\AgentSyncConsole.exe
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\AgentSyncConsole.deps.json
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\AgentSyncConsole.runtimeconfig.json
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\AgentSyncConsole.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\AgentSyncConsole.pdb
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Azure.Core.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Azure.Identity.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Dapper.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Binder.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.CommandLine.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.UserSecrets.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Diagnostics.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Hosting.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Hosting.Abstractions.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Http.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Http.Polly.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.Configuration.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.Console.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.Debug.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.EventLog.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.EventSource.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Identity.Client.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Polly.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Polly.Core.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Polly.Extensions.Http.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Serilog.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Serilog.Extensions.Hosting.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Serilog.Extensions.Logging.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Serilog.Sinks.Console.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Serilog.Sinks.File.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.ClientModel.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.Diagnostics.EventLog.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.Memory.Data.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.Runtime.Caching.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\de\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\es\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\fr\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\it\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\ja\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\ko\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\ru\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.Messages.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Runtime.Caching.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.csproj.AssemblyReference.cache
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.AssemblyInfoInputs.cache
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.AssemblyInfo.cs
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.csproj.CoreCompileInputs.cache
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyn.808BCD98.Up2Date
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\refint\AgentSyncConsole.dll
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.pdb
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.genruntimeconfig.cache
+C:\Users\harsh\Downloads\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\ref\AgentSyncConsole.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\appsettings.json
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\AgentSyncConsole.exe
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\AgentSyncConsole.deps.json
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\AgentSyncConsole.runtimeconfig.json
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\AgentSyncConsole.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\AgentSyncConsole.pdb
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Azure.Core.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Azure.Identity.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Dapper.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Binder.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.CommandLine.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Configuration.UserSecrets.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Diagnostics.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Hosting.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Hosting.Abstractions.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Http.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Http.Polly.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.Configuration.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.Console.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.Debug.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.EventLog.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Logging.EventSource.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Identity.Client.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Polly.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Polly.Core.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Polly.Extensions.Http.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Serilog.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Serilog.Extensions.Hosting.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Serilog.Extensions.Logging.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Serilog.Sinks.Console.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\Serilog.Sinks.File.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.ClientModel.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.Diagnostics.EventLog.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.Memory.Data.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.Runtime.Caching.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\de\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\es\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\fr\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\it\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\ja\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\ko\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\ru\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.Messages.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Runtime.Caching.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.csproj.AssemblyReference.cache
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.AssemblyInfoInputs.cache
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.AssemblyInfo.cs
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.csproj.CoreCompileInputs.cache
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyn.808BCD98.Up2Date
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\refint\AgentSyncConsole.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.pdb
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.genruntimeconfig.cache
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\ref\AgentSyncConsole.dll
