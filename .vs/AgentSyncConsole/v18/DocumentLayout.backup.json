@@ -3,32 +3,44 @@
   "WorkspaceRootPath": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\services\\validationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\services\\validationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\interfaces\\ivalidationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\interfaces\\ivalidationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\interfaces\\ibooksapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\interfaces\\ibooksapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\models\\booksapiresponses.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\models\\booksapiresponses.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\services\\booksapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\services\\booksapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\services\\accesstokenservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\services\\accesstokenservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\services\\booksinvoicesyncservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\services\\booksinvoicesyncservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\models\\invoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\models\\invoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\repositories\\invoicerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\repositories\\invoicerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\utilities\\constants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\utilities\\constants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\models\\accesstokenrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\models\\accesstokenrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\agentsyncconsole.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
-      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\agentsyncconsole.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|c:\\users\\harsh\\onedrive\\desktop\\suba hotel\\invoiceb2b\\invoice\\agentsyncconsole\\repositories\\itemmasterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D}|AgentSyncConsole\\AgentSyncConsole.csproj|solutionrelative:agentsyncconsole\\repositories\\itemmasterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,88 +50,134 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Invoice.cs",
-              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Models\\Invoice.cs",
-              "RelativeDocumentMoniker": "AgentSyncConsole\\Models\\Invoice.cs",
-              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Models\\Invoice.cs",
-              "RelativeToolTip": "AgentSyncConsole\\Models\\Invoice.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "ValidationService.cs",
+              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Services\\ValidationService.cs",
+              "RelativeDocumentMoniker": "AgentSyncConsole\\Services\\ValidationService.cs",
+              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Services\\ValidationService.cs",
+              "RelativeToolTip": "AgentSyncConsole\\Services\\ValidationService.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAYwDQAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-24T05:10:05.801Z"
+              "WhenOpened": "2026-07-24T09:39:26.547Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IValidationService.cs",
+              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Interfaces\\IValidationService.cs",
+              "RelativeDocumentMoniker": "AgentSyncConsole\\Interfaces\\IValidationService.cs",
+              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Interfaces\\IValidationService.cs",
+              "RelativeToolTip": "AgentSyncConsole\\Interfaces\\IValidationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-24T09:37:25.151Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "InvoiceRepository.cs",
-              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Repositories\\InvoiceRepository.cs",
-              "RelativeDocumentMoniker": "AgentSyncConsole\\Repositories\\InvoiceRepository.cs",
-              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Repositories\\InvoiceRepository.cs",
-              "RelativeToolTip": "AgentSyncConsole\\Repositories\\InvoiceRepository.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAAwEQAAAABAAAAAAAAAA==",
+              "Title": "IBooksApiService.cs",
+              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Interfaces\\IBooksApiService.cs",
+              "RelativeDocumentMoniker": "AgentSyncConsole\\Interfaces\\IBooksApiService.cs",
+              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Interfaces\\IBooksApiService.cs",
+              "RelativeToolTip": "AgentSyncConsole\\Interfaces\\IBooksApiService.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwAoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-24T05:09:49.289Z"
+              "WhenOpened": "2026-07-24T09:35:19.511Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "Constants.cs",
-              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Utilities\\Constants.cs",
-              "RelativeDocumentMoniker": "AgentSyncConsole\\Utilities\\Constants.cs",
-              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Utilities\\Constants.cs",
-              "RelativeToolTip": "AgentSyncConsole\\Utilities\\Constants.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAAwCEAAAABAAAAAAAAAA==",
+              "Title": "BooksApiResponses.cs",
+              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Models\\BooksApiResponses.cs",
+              "RelativeDocumentMoniker": "AgentSyncConsole\\Models\\BooksApiResponses.cs",
+              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Models\\BooksApiResponses.cs",
+              "RelativeToolTip": "AgentSyncConsole\\Models\\BooksApiResponses.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-24T05:07:39.037Z"
+              "WhenOpened": "2026-07-24T09:34:52.135Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Program.cs",
+              "RelativeDocumentMoniker": "AgentSyncConsole\\Program.cs",
+              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Program.cs",
+              "RelativeToolTip": "AgentSyncConsole\\Program.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAADwv2AAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-24T09:34:24.948Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BooksApiService.cs",
+              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Services\\BooksApiService.cs",
+              "RelativeDocumentMoniker": "AgentSyncConsole\\Services\\BooksApiService.cs",
+              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Services\\BooksApiService.cs",
+              "RelativeToolTip": "AgentSyncConsole\\Services\\BooksApiService.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAAAFcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-24T09:06:37.709Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AccessTokenService.cs",
+              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Services\\AccessTokenService.cs",
+              "RelativeDocumentMoniker": "AgentSyncConsole\\Services\\AccessTokenService.cs",
+              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Services\\AccessTokenService.cs",
+              "RelativeToolTip": "AgentSyncConsole\\Services\\AccessTokenService.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAADQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-24T09:06:23.557Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AccessTokenRecord.cs",
+              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Models\\AccessTokenRecord.cs",
+              "RelativeDocumentMoniker": "AgentSyncConsole\\Models\\AccessTokenRecord.cs",
+              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Models\\AccessTokenRecord.cs",
+              "RelativeToolTip": "AgentSyncConsole\\Models\\AccessTokenRecord.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAAA8AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-24T09:06:18.891Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\appsettings.json",
               "RelativeDocumentMoniker": "AgentSyncConsole\\appsettings.json",
               "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\appsettings.json",
               "RelativeToolTip": "AgentSyncConsole\\appsettings.json",
-              "ViewState": "AgIAABYAAAAAAAAAAAAowB8AAAAxAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAA+AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-07-24T05:07:06.696Z"
+              "WhenOpened": "2026-07-24T08:38:31.877Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "AgentSyncConsole",
-              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\AgentSyncConsole.csproj",
-              "RelativeDocumentMoniker": "AgentSyncConsole\\AgentSyncConsole.csproj",
-              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\AgentSyncConsole.csproj",
-              "RelativeToolTip": "AgentSyncConsole\\AgentSyncConsole.csproj",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-07-23T06:07:00.634Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "ItemMasterRepository.cs",
-              "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Repositories\\ItemMasterRepository.cs",
-              "RelativeDocumentMoniker": "AgentSyncConsole\\Repositories\\ItemMasterRepository.cs",
-              "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Repositories\\ItemMasterRepository.cs",
-              "RelativeToolTip": "AgentSyncConsole\\Repositories\\ItemMasterRepository.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAuwBkAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-22T12:52:35.046Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 7,
               "Title": "BooksInvoiceSyncService.cs",
               "DocumentMoniker": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Services\\BooksInvoiceSyncService.cs",
               "RelativeDocumentMoniker": "AgentSyncConsole\\Services\\BooksInvoiceSyncService.cs",
               "ToolTip": "C:\\Users\\harsh\\OneDrive\\Desktop\\Suba Hotel\\InvoiceB2B\\Invoice\\AgentSyncConsole\\Services\\BooksInvoiceSyncService.cs",
               "RelativeToolTip": "AgentSyncConsole\\Services\\BooksInvoiceSyncService.cs",
-              "ViewState": "AgIAAGwCAAAAAAAAAAAIwIMCAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAuwCQCAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-22T12:46:54.753Z",
               "EditorCaption": ""

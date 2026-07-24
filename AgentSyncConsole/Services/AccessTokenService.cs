@@ -44,7 +44,8 @@ public class AccessTokenService : IAccessTokenService
     public async Task<AccessTokenRecord?> LoadLatestTokenAsync(string application, CancellationToken ct = default)
     {
         var token = await _repository.GetLatestAsync(application, ct);
-
+        //var token = "1000.32d71002d795315bddd966102870c34b.d63978d751eafddd40221be54f7ceb55";
+        Console.WriteLine($"Token: {token}");
         if (token is null)
         {
             _logger.LogError("No {Application} access token found", application);

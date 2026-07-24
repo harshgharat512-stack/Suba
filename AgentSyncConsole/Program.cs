@@ -46,7 +46,7 @@ public class Program
             var summary = await invoiceSync.RunAsync();
             Console.WriteLine("Invoice sync summary: {0}", summary);
             Console.WriteLine("summary invoice created: {0}", string.Join(", ", summary.CreatedInvoices.Select(i => i.InvoiceNumber)));
-            
+
             Log.Information(
                 "Books invoice sync finished => status={Status}, created={Created}, updated={Updated}, skipped={Skipped}",
                 summary.Status, summary.TotalCreated, summary.TotalUpdated, summary.TotalSkipped);
@@ -88,7 +88,6 @@ public class Program
         services.AddSingleton<IRetryService, RetryService>();
         services.AddScoped<IAccessTokenService, AccessTokenService>();
         services.AddScoped<IGSTService, GSTService>();
-        services.AddScoped<IValidationService, ValidationService>();
 
         // Feature services (one per converted Catalyst function)
         services.AddScoped<IBooksInvoiceSyncService, BooksInvoiceSyncService>();

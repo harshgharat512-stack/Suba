@@ -186,3 +186,4 @@ C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\o
 C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.pdb
 C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.genruntimeconfig.cache
 C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\ref\AgentSyncConsole.dll
+C:\Users\harsh\OneDrive\Desktop\Suba Hotel\InvoiceB2B\Invoice\AgentSyncConsole\obj\Debug\net8.0\AgentSyncConsole.sourcelink.json

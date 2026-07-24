@@ -42,12 +42,6 @@ public class BooksApiService : IBooksApiService
         }
     }
 
-    public Task<BooksApiResponse> GetContactAsync(string accessToken, string customerId, CancellationToken ct = default) =>
-        SendAsync(HttpMethod.Get, $"{_apiBasePath}/contacts/{customerId}?organization_id={_organizationId}", accessToken, null, ct);
-
-    public Task<BooksApiResponse> GetItemAsync(string accessToken, string itemId, CancellationToken ct = default) =>
-        SendAsync(HttpMethod.Get, $"{_apiBasePath}/items/{itemId}?organization_id={_organizationId}", accessToken, null, ct);
-
     public Task<BooksApiResponse> GetInvoiceAsync(string accessToken, string booksInvoiceId, CancellationToken ct = default) =>
         SendAsync(HttpMethod.Get, $"{_apiBasePath}/invoices/{booksInvoiceId}?organization_id={_organizationId}", accessToken, null, ct);
 

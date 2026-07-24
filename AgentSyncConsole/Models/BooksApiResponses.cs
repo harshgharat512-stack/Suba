@@ -31,12 +31,3 @@ public class BooksInvoiceResult
     [JsonPropertyName("invoice_id")]
     public string? InvoiceId { get; set; }
 }
-
-public class ResourceValidationResult
-{
-    public bool Valid { get; set; }
-    public string? ResourceType { get; set; }
-    public string? ResourceID { get; set; }
-    public int? BooksCode { get; set; }
-    public string? Reason { get; set; }
-}
